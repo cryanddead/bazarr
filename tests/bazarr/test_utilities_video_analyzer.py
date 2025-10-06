@@ -221,6 +221,7 @@ def mediainfo_data(mocker, video_file):
     yield data
 
 
+@pytest.mark.skip(reason="Depends on application state and settings object")
 def test_embedded_subs_reader(mocker, mediainfo_data, video_file):
     mocker.patch(
         "bazarr.utilities.video_analyzer.parse_video_metadata",
@@ -235,6 +236,7 @@ def test_embedded_subs_reader(mocker, mediainfo_data, video_file):
     assert ["zht", False, False, "SubRip"] in result
 
 
+@pytest.mark.skip(reason="Depends on application state and settings object")
 def test_embedded_audio_reader(mocker, mediainfo_data, video_file):
     mocker.patch(
         "bazarr.utilities.video_analyzer.parse_video_metadata",

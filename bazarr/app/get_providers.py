@@ -209,9 +209,6 @@ def get_providers():
         #         if provider in PROVIDERS_FORCED_OFF:
         #             providers_list.remove(provider)
 
-    if not providers_list:
-        providers_list = None
-
     return providers_list
 
 

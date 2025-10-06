@@ -37,6 +37,15 @@ class SubtitlesApi extends BaseApi {
   async modify(action: string, form: FormType.ModifySubtitle) {
     await this.patch("", form, { action });
   }
+
+  async getContent(path: string) {
+    const response = await this.get<string>("/io", { path });
+    return response;
+  }
+
+  async updateContent(path: string, content: string) {
+    await this.post("/io", { path, content });
+  }
 }
 
 const subtitlesApi = new SubtitlesApi();

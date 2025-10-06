@@ -10,6 +10,7 @@ import {
   faLanguage,
   faMagic,
   faPaintBrush,
+  faPencil,
   faPlay,
   faSearch,
   faTextHeight,
@@ -108,7 +109,7 @@ interface Props {
   selections: FormType.ModifySubtitle[];
   children?: ReactElement;
   menu?: Omit<MenuProps, "children">;
-  onAction?: (action: "delete" | "search") => void;
+  onAction?: (action: "delete" | "search" | "edit") => void;
 }
 
 const SubtitleToolsMenu: FunctionComponent<Props> = ({
@@ -172,6 +173,15 @@ const SubtitleToolsMenu: FunctionComponent<Props> = ({
           }}
         >
           Search
+        </Menu.Item>
+        <Menu.Item
+          disabled={selections.length !== 1 || onAction === undefined}
+          leftSection={<FontAwesomeIcon icon={faPencil}></FontAwesomeIcon>}
+          onClick={() => {
+            onAction?.("edit");
+          }}
+        >
+          Edit...
         </Menu.Item>
         <Menu.Item
           disabled={selections.length === 0 || onAction === undefined}

@@ -2,7 +2,9 @@ import { FunctionComponent, useMemo, useState } from "react";
 import { Badge, MantineColor, Tooltip } from "@mantine/core";
 import { useEpisodeSubtitleModification } from "@/apis/hooks";
 import Language from "@/components/bazarr/Language";
+import { SubtitleEditorModal } from "@/components/modals";
 import SubtitleToolsMenu from "@/components/SubtitleToolsMenu";
+import { useModals } from "@/modules/modals";
 import { task, TaskGroup } from "@/modules/task";
 import { toPython } from "@/utilities";
 
@@ -20,6 +22,7 @@ export const Subtitle: FunctionComponent<Props> = ({
   subtitle,
 }) => {
   const { remove, download } = useEpisodeSubtitleModification();
+  const modals = useModals();
 
   const [opened, setOpen] = useState(false);
 
@@ -102,6 +105,10 @@ export const Subtitle: FunctionComponent<Props> = ({
               },
             },
           );
+        } else if (action === "edit" && subtitle.path) {
+          modals.openContextModal(SubtitleEditorModal, {
+            path: subtitle.path,
+          });
         }
       }}
     >

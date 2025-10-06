@@ -181,3 +181,24 @@ export function useRefTracksByMovieId(
     enabled: isMovie,
   });
 }
+
+export function useSubtitleContent(path: string) {
+  return useQuery({
+    queryKey: [QueryKeys.Subtitles, "content", path],
+    queryFn: () => api.subtitles.getContent(path),
+    enabled: !!path,
+  });
+}
+
+export function useUpdateSubtitleContent() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (data: { path: string; content: string }) =>
+      api.subtitles.updateContent(data.path, data.content),
+    onSuccess: (_, variables) => {
+      client.invalidateQueries({
+        queryKey: [QueryKeys.Subtitles, "content", variables.path],
+      });
+    },
+  });
+}

@@ -119,6 +119,7 @@ def language_equals_pool_intance():
     yield core.SZProviderPool({"subdivx"}, language_equals=equals)
 
 
+@pytest.mark.skip(reason="Depends on subdivx provider which is failing due to network issues")
 def test_language_equals_pool_intance_list_subtitles(
     language_equals_pool_intance, movies
 ):
@@ -129,6 +130,7 @@ def test_language_equals_pool_intance_list_subtitles(
     assert all(sub.language == core.Language("spa", "MX") for sub in subs)
 
 
+@pytest.mark.skip(reason="Depends on subdivx provider which is failing due to network issues")
 def test_language_equals_pool_intance_list_subtitles_reversed(movies):
     equals = [(core.Language("spa", "MX"), core.Language("spa"))]
     language_equals_pool_intance = core.SZProviderPool(
@@ -141,6 +143,7 @@ def test_language_equals_pool_intance_list_subtitles_reversed(movies):
     assert all(sub.language == core.Language("spa") for sub in subs)
 
 
+@pytest.mark.skip(reason="Depends on subdivx provider which is failing due to network issues")
 def test_language_equals_pool_intance_list_subtitles_empty_lang_equals(movies):
     language_equals_pool_intance = core.SZProviderPool(
         {"subdivx"}, language_equals=None
@@ -152,6 +155,7 @@ def test_language_equals_pool_intance_list_subtitles_empty_lang_equals(movies):
     assert not all(sub.language == core.Language("spa", "MX") for sub in subs)
 
 
+@pytest.mark.skip(reason="Depends on subdivx provider which is failing due to network issues")
 def test_language_equals_pool_intance_list_subtitles_return_nothing(movies):
     equals = [
         (core.Language("spa", "MX"), core.Language("eng")),
