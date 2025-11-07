@@ -1,5 +1,5 @@
-import React, { FunctionComponent, useMemo } from "react";
-import { Badge, Text, TextProps } from "@mantine/core";
+import React, { FunctionComponent, useMemo, useState } from "react";
+import { Badge, Text, TextProps, UnstyledButton } from "@mantine/core";
 import { faEllipsis, faSearch } from "@fortawesome/free-solid-svg-icons";
 import { ColumnDef } from "@tanstack/react-table";
 import { isString } from "lodash";
@@ -12,6 +12,7 @@ import SimpleTable from "@/components/tables/SimpleTable";
 import { task, TaskGroup } from "@/modules/task";
 import { filterSubtitleBy, toPython } from "@/utilities";
 import { useProfileItemsToLanguages } from "@/utilities/languages";
+import SubtitleEditorModal from "@/components/modals/SubtitleEditorModal";
 
 const missingText = "Missing Subtitles";
 
@@ -30,6 +31,7 @@ function isSubtitleMissing(path: string | undefined | null) {
 }
 
 const Table: FunctionComponent<Props> = ({ movie, profile, disabled }) => {
+  const [editingSubtitle, setEditingSubtitle] = useState<string | null>(null);
   const onlyDesired = useShowOnlyDesired();
 
   const profileItems = useProfileItemsToLanguages(profile);
@@ -145,7 +147,11 @@ const Table: FunctionComponent<Props> = ({ movie, profile, disabled }) => {
               </Text>
             );
           } else {
-            return <Text {...props}>{path}</Text>;
+            return (
+              <UnstyledButton onClick={() => path && setEditingSubtitle(path)}>
+                <Text {...props}>{path}</Text>
+              </UnstyledButton>
+            );
           }
         },
       },
@@ -194,11 +200,18 @@ const Table: FunctionComponent<Props> = ({ movie, profile, disabled }) => {
   }, [movie, onlyDesired, profileItems]);
 
   return (
-    <SimpleTable
-      columns={columns}
-      data={data}
-      tableStyles={{ emptyText: "No subtitles found for this movie" }}
-    ></SimpleTable>
+    <>
+      <SubtitleEditorModal
+        opened={editingSubtitle !== null}
+        onClose={() => setEditingSubtitle(null)}
+        subtitlePath={editingSubtitle || ""}
+      />
+      <SimpleTable
+        columns={columns}
+        data={data}
+        tableStyles={{ emptyText: "No subtitles found for this movie" }}
+      ></SimpleTable>
+    </>
   );
 };
 

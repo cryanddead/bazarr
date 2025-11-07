@@ -30,12 +30,12 @@ class BaseApi {
     }
   }
 
-  protected async get<T = unknown>(path: string, params?: LooseObject) {
+  public async get<T = unknown>(path: string, params?: LooseObject) {
     const response = await client.axios.get<T>(this.prefix + path, { params });
     return response.data;
   }
 
-  protected post<T = void>(
+  public post<T = void>(
     path: string,
     formdata?: LooseObject,
     params?: LooseObject,
