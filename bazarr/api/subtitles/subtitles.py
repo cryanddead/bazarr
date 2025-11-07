@@ -23,6 +23,56 @@ from ..utils import authenticate
 api_ns_subtitles = Namespace('Subtitles', description='Apply mods/tools on external subtitles')
 
 
+@api_ns_subtitles.route('/subtitles/content')
+class SubtitleContent(Resource):
+    get_request_parser = reqparse.RequestParser()
+    get_request_parser.add_argument('subtitlesPath', type=str, required=True, help='External subtitles file path')
+
+    @authenticate
+    @api_ns_subtitles.response(200, 'Success')
+    @api_ns_subtitles.response(401, 'Not Authenticated')
+    @api_ns_subtitles.response(500, 'Subtitles file not found. Path mapping issue?')
+    @api_ns_subtitles.doc(parser=get_request_parser)
+    def get(self):
+        """Return content of a subtitle file"""
+        args = self.get_request_parser.parse_args()
+        subtitles_path = args.get('subtitlesPath')
+
+        if not os.path.exists(subtitles_path):
+            return 'Subtitles file not found. Path mapping issue?', 500
+
+        with open(subtitles_path, 'r', encoding='utf-8') as f:
+            content = f.read()
+
+        return {'content': content}
+
+    post_request_parser = reqparse.RequestParser()
+    post_request_parser.add_argument('subtitlesPath', type=str, required=True, help='External subtitles file path')
+    post_request_parser.add_argument('content', type=str, required=True, help='New content of the subtitle file')
+
+    @authenticate
+    @api_ns_subtitles.response(204, 'Success')
+    @api_ns_subtitles.response(401, 'Not Authenticated')
+    @api_ns_subtitles.response(500, 'Subtitles file not found. Path mapping issue?')
+    @api_ns_subtitles.doc(parser=post_request_parser)
+    def post(self):
+        """Save content of a subtitle file"""
+        args = self.post_request_parser.parse_args()
+        subtitles_path = args.get('subtitlesPath')
+        content = args.get('content')
+
+        if not os.path.exists(subtitles_path):
+            return 'Subtitles file not found. Path mapping issue?', 500
+
+        try:
+            with open(subtitles_path, 'w', encoding='utf-8') as f:
+                f.write(content)
+        except OSError:
+            return 'Unable to edit subtitles file. Check logs.', 409
+
+        return '', 204
+
+
 @api_ns_subtitles.route('subtitles')
 class Subtitles(Resource):
     get_request_parser = reqparse.RequestParser()
